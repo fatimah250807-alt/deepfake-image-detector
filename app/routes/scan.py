@@ -80,5 +80,6 @@ def scan_image(scan_id: int):
 @bp.route("/history")
 @login_required("user")
 def history():
-    """UC-5: show the Scan History screen (FR-18)."""
-    return render_template("history.html", scans=[])
+    """UC-5: list the logged-in user's own scans, newest first (FR-18, FR-19)."""
+    scans = get_user_scans(session["user_id"], current_app.config["CONFIDENCE_THRESHOLD"])
+    return render_template("history.html", scans=scans)
