@@ -2,7 +2,8 @@
 
 Routes stay thin: they read the form, call a service, and choose the page.
 """
-from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
+from flask import (Blueprint, current_app, flash, redirect, render_template, request,
+                   session, url_for)
 
 from app import messages
 from app.security import start_session

@@ -58,8 +58,8 @@ def test_fr12_realism_label_maps_to_real(image):
 
 
 def test_fr12_highest_score_wins_even_if_not_first(image):
-    unordered = lambda _img: [{"label": "Deepfake", "score": 0.2},
-                              {"label": "Realism", "score": 0.8}]
+    def unordered(_img):
+        return [{"label": "Deepfake", "score": 0.2}, {"label": "Realism", "score": 0.8}]
     assert predict_image(unordered, image, LABEL_MAP).label == "Real"
 
 

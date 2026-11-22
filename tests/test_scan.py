@@ -92,7 +92,7 @@ def test_nfr_s4_file_stored_under_random_name(user_client, app):
     assert files[0] != "evil.jpg" and files[0].endswith(".jpg") and len(files[0]) == 36
 
 
-def test_uc4_fr15_low_confidence_displayed_uncertain_but_stored_binary(user_client, app, fake_model):
+def test_uc4_fr15_low_confidence_shown_uncertain_stored_binary(user_client, app, fake_model):
     fake_model.label, fake_model.score = "Realism", 0.5999
     body = post_image(user_client, image_bytes()).get_json()
     assert body["display_label"] == "Uncertain"

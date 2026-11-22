@@ -55,8 +55,8 @@ def test_uc3_no_file_selected():
 
 
 def test_fr10_wrong_extension_rejected():
-    assert validate_image(upload(image_bytes("PNG"), "photo.gif"), RULES) == messages.UNSUPPORTED_FILE
-    assert validate_image(upload(image_bytes("PNG"), "photo"), RULES) == messages.UNSUPPORTED_FILE
+    for name in ("photo.gif", "photo"):
+        assert validate_image(upload(image_bytes("PNG"), name), RULES) == messages.UNSUPPORTED_FILE
 
 
 def test_fr10_wrong_mime_type_rejected():
@@ -70,7 +70,8 @@ def test_fr10_text_file_renamed_to_png_rejected():
 
 
 def test_fr10_real_gif_renamed_to_png_rejected():
-    assert validate_image(upload(image_bytes("GIF"), "anim.png"), RULES) == messages.UNSUPPORTED_FILE
+    gif = upload(image_bytes("GIF"), "anim.png")
+    assert validate_image(gif, RULES) == messages.UNSUPPORTED_FILE
 
 
 def test_fr10_empty_file_rejected():

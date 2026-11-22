@@ -86,7 +86,8 @@ def make_scan(app):
                    created_at: datetime | None = None, image_name: str = "photo.jpg") -> int:
         with app.app_context():
             scan_id = db.execute(
-                "INSERT INTO scans (user_id, image_name, image_path, label, confidence, created_at) "
+                "INSERT INTO scans "
+                "(user_id, image_name, image_path, label, confidence, created_at) "
                 "VALUES (%s, %s, NULL, %s, %s, %s)",
                 (user_id, image_name, label, confidence, created_at or datetime.now()),
             )
