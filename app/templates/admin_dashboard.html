@@ -1,5 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Administrator dashboard{% endblock %}
+{% block title %}Admin dashboard{% endblock %}
 {% block content %}
-<section class="card"><h1>Administrator dashboard</h1></section>
+<section class="card">
+    <h1>Administrator dashboard</h1>
+    <p class="muted">System usage and detection statistics.</p>
+    <div id="stats-message" class="alert alert-info hidden" role="status"></div>
+    <div id="stats-error" class="alert alert-error hidden" role="alert"></div>
+    <div id="stats-loading" class="loading"><div class="spinner"></div><span>Loading statistics...</span></div>
+</section>
+
+<section id="dashboard" class="stats-grid" data-url="{{ url_for('admin.statistics') }}">
+    <div class="stat"><div class="stat-label">Total users</div><div class="stat-value" data-field="total_users">-</div></div>
+    <div class="stat"><div class="stat-label">Total scans</div><div class="stat-value" data-field="total_scans">-</div></div>
+    <div class="stat"><div class="stat-label">Real results</div><div class="stat-value" data-field="real_count">-</div></div>
+    <div class="stat"><div class="stat-label">Fake results</div><div class="stat-value" data-field="fake_count">-</div></div>
+    <div class="stat"><div class="stat-label">Average confidence</div><div class="stat-value" data-field="average_confidence">-</div></div>
+</section>
 {% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}
