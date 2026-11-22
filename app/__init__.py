@@ -34,6 +34,8 @@ def create_app(config_class: type = Config, **overrides) -> Flask:
     app.teardown_appcontext(db.close_db)                # close DB connection after each request
     app.before_request(enforce_session_timeout)         # 30-minute inactivity timeout
     app.after_request(add_security_headers)
+    # Lets templates use the exact SRS messages, e.g. {{ messages.SELECT_IMAGE }}
+    app.context_processor(lambda: {"messages": messages})
 
     from app.routes import admin, auth, scan
     app.register_blueprint(auth.bp)

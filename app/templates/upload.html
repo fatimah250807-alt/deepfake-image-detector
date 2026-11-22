@@ -1,5 +1,29 @@
 {% extends "base.html" %}
 {% block title %}Upload image{% endblock %}
 {% block content %}
-<section class="card"><h1>Upload image</h1></section>
+<section class="card card-narrow">
+    <h1>Check an image</h1>
+    <p class="muted">Upload a JPEG or PNG image (maximum {{ config.MAX_IMAGE_SIZE_MB }} MB).
+        The AI model will estimate whether it is Real or Fake (AI-generated).</p>
+
+    {# Rules and messages come from the server so the browser and server agree. #}
+    <form id="upload-form" action="{{ url_for('scan.analyze') }}" method="post"
+          enctype="multipart/form-data" novalidate
+          data-max-bytes="{{ config.MAX_IMAGE_BYTES }}"
+          data-extensions="{{ config.ALLOWED_EXTENSIONS|sort|join(',') }}"
+          data-mime-types="{{ config.ALLOWED_MIME_TYPES|sort|join(',') }}"
+          data-msg-select="{{ messages.SELECT_IMAGE }}"
+          data-msg-unsupported="{{ messages.UNSUPPORTED_FILE }}"
+          data-msg-failed="{{ messages.ANALYSIS_FAILED }}">
+        <label for="image">Image file</label>
+        <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+        <img id="preview" class="preview hidden" alt="Selected image preview">
+        <div id="upload-error" class="alert alert-error hidden" role="alert"></div>
+        <button type="submit" id="analyze-btn" class="btn btn-primary btn-block">Analyze</button>
+        <div id="loading" class="loading hidden" aria-live="polite">
+            <div class="spinner"></div><span>Analyzing image, please wait (up to 10 seconds)...</span>
+        </div>
+    </form>
+</section>
 {% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/upload.js') }}"></script>{% endblock %}

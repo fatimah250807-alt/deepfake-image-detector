@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Detection result{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Detection result</h1>
+    <div class="result-grid">
+        <div>
+            {% if image_available %}
+                <img class="preview" src="{{ url_for('scan.scan_image', scan_id=scan.scan_id) }}"
+                     alt="Analyzed image: {{ scan.image_name }}">
+            {% else %}
+                <div class="preview-missing">Image preview not available</div>
+            {% endif %}
+        </div>
+        <div>
+            <div class="muted">Result</div>
+            <div class="result-label label-{{ scan.display_label }}">{{ scan.display_label }}</div>
+
+            <div class="muted">Confidence score: <strong>{{ "%.2f"|format(scan.confidence) }}%</strong></div>
+            <div class="meter" role="img" aria-label="Confidence {{ '%.2f'|format(scan.confidence) }} percent">
+                <div class="meter-fill" style="width: {{ scan.confidence }}%"></div>
+            </div>
+
+            {% if scan.display_label == "Uncertain" %}
+                <p class="muted">The confidence is below {{ config.CONFIDENCE_THRESHOLD|round|int }}%,
+                    so the model is not sure about this image.</p>
+            {% endif %}
+
+            <dl class="details">
+                <dt>Model classification (stored)</dt><dd>{{ scan.label }}</dd>
+                <dt>Image name</dt><dd class="break">{{ scan.image_name }}</dd>
+                <dt>Date and time</dt><dd>{{ scan.created_at.strftime("%Y-%m-%d %H:%M") }}</dd>
+            </dl>
+        </div>
+    </div>
+    <div class="alert alert-notice" role="note">{{ notice }}</div>
+    <a class="btn btn-primary" href="{{ url_for('scan.upload') }}">Upload another image</a>
+    <a class="btn btn-secondary" href="{{ url_for('scan.history') }}">Back to history</a>
+</section>
+{% endblock %}
