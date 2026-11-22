@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="card card-narrow">
+    <h1>Create an account</h1>
+    {% if errors %}
+        <ul class="alert alert-error" role="alert">
+            {% for message in errors %}<li>{{ message }}</li>{% endfor %}
+        </ul>
+    {% endif %}
+    {# The data-* values come from config.py, so the browser checks the same rules as the server. #}
+    <form method="post" action="{{ url_for('auth.register') }}" id="register-form" novalidate
+          data-username-min="{{ config.USERNAME_MIN_LENGTH }}"
+          data-username-max="{{ config.USERNAME_MAX_LENGTH }}"
+          data-email-max="{{ config.EMAIL_MAX_LENGTH }}"
+          data-password-min="{{ config.PASSWORD_MIN_LENGTH }}"
+          data-password-max="{{ config.PASSWORD_MAX_LENGTH }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" value="{{ form.username }}"
+               maxlength="{{ config.USERNAME_MAX_LENGTH }}" autocomplete="username" required>
+        <small class="hint">{{ config.USERNAME_MIN_LENGTH }}-{{ config.USERNAME_MAX_LENGTH }} characters: letters, digits, underscore.</small>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" value="{{ form.email }}"
+               maxlength="{{ config.EMAIL_MAX_LENGTH }}" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" required>
+        <small class="hint">At least {{ config.PASSWORD_MIN_LENGTH }} characters, with letters and digits.</small>
+
+        <ul class="form-errors" id="client-errors" aria-live="polite"></ul>
+        <button type="submit" class="btn btn-primary btn-block">Register</button>
+    </form>
+    <p class="muted">Already have an account? <a href="{{ url_for('auth.login') }}">Login</a></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/validation.js') }}"></script>{% endblock %}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Read by JavaScript to send the CSRF token with fetch() requests -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{% block title %}Deepfake Image Detector{% endblock %} | Deepfake Image Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="{{ url_for('auth.index') }}">Deepfake Image Detector</a>
+        <nav class="nav">
+            {% if session.get('role') == 'user' %}
+                <a href="{{ url_for('scan.upload') }}">Upload</a>
+                <a href="{{ url_for('scan.history') }}">History</a>
+            {% elif session.get('role') == 'admin' %}
+                <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}">Login</a>
+                <a href="{{ url_for('auth.register') }}">Register</a>
+            {% endif %}
+            {% if session.get('user_id') %}
+                <span class="nav-user">{{ session.get('username') }}</span>
+                <form action="{{ url_for('auth.logout') }}" method="post" class="inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-link">Logout</button>
+                </form>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    {% with flashes = get_flashed_messages(with_categories=true) %}
+        {% for category, text in flashes %}
+            <div class="alert alert-{{ category }}">{{ text }}</div>
+        {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="container">CSC 305 Software Engineering &middot; Results are AI estimates, not forensic proof.</div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>
