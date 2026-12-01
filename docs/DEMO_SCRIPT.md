@@ -1,6 +1,6 @@
 # Live Demo Script (Week 16/17)
 
-Estimated time: 10–12 minutes. Each section names the member who presents it (see RESPONSIBILITIES.md).
+Estimated time: 10–12 minutes. Each section names the member who presents it.
 
 ## Before the demo (checklist)
 - [ ] `mysql -u root -p -e "source schema.sql"` and `"source seed.sql"` (fresh demo data)
