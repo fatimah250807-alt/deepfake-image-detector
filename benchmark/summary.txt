@@ -1,0 +1,9 @@
+Images: 200 (100 Real, 100 Fake)
+Correct: 105   Failed to process: 0
+Confusion matrix (Fake = positive): TP=58  TN=47  FP=53  FN=42
+Accuracy: 52.5%   (required >= 85.0%)  -> MISSED
+False-positive rate (Real predicted Fake): 53.0%   (required <= 15.0%)  -> MISSED
+False-negative rate (Fake predicted Real): 42.0%   (required <= 15.0%)  -> MISSED
+Images that would display as Uncertain (< 60.0%): 27
+Average analysis time: 0.25 s per image
+Result: FAIL
