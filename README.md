@@ -113,7 +113,7 @@ app/
   static/css, static/js
 scripts/               download_model.py, create_admin.py
 tests/                 Pytest suite (named after FR / UC IDs)
-docs/                  API.md, DESIGN_DECISIONS.md, DEMO_SCRIPT.md, RESPONSIBILITIES.md, SRS
+docs/                  API.md, DESIGN_DECISIONS.md, DEMO_SCRIPT.md, SRS
 schema.sql, seed.sql   MySQL schema and demo data
 run.py                 starts the server
 ```
